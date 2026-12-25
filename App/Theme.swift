@@ -28,8 +28,8 @@ struct CeilingStar: Shape {
         let centre = CGPoint(x: rect.midX, y: rect.midY)
         let outer = min(rect.width, rect.height) / 2
         for i in 0..<10 {
-            let angle = Double(i) * .pi / 5 - .pi / 2
-            let radius = i.isMultiple(of: 2) ? outer : outer * 0.24
+            let angle: CGFloat = CGFloat(i) * .pi / 5 - .pi / 2
+            let radius: CGFloat = i.isMultiple(of: 2) ? outer : outer * 0.24
             let point = CGPoint(x: centre.x + cos(angle) * radius, y: centre.y + sin(angle) * radius)
             if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
         }
