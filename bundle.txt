@@ -1,0 +1,62 @@
+total 2912
+drwxr-xr-x  9 runner  staff      288 Dec 25 16:48 .
+drwxr-xr-x  3 runner  staff       96 Dec 25 16:48 ..
+-rw-r--r--  1 runner  staff     6598 Dec 25 16:48 AppIcon60x60@2x.png
+-rw-r--r--  1 runner  staff     8453 Dec 25 16:48 AppIcon76x76@2x~ipad.png
+-rw-r--r--  1 runner  staff    50111 Dec 25 16:48 Assets.car
+-rw-r--r--  1 runner  staff    23405 Dec 25 16:48 content.json
+-rwxr-xr-x  1 runner  staff  1382120 Dec 25 16:48 Duat
+-rw-r--r--  1 runner  staff     1079 Dec 25 16:48 Info.plist
+-rw-r--r--  1 runner  staff        8 Dec 25 16:48 PkgInfo
+{
+  "BuildMachineOSBuild" => "24H241"
+  "CFBundleDevelopmentRegion" => "en"
+  "CFBundleDisplayName" => "Duat"
+  "CFBundleExecutable" => "Duat"
+  "CFBundleIcons" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+      ]
+      "CFBundleIconName" => "AppIcon"
+    }
+  }
+  "CFBundleIcons~ipad" => {
+    "CFBundlePrimaryIcon" => {
+      "CFBundleIconFiles" => [
+        0 => "AppIcon60x60"
+        1 => "AppIcon76x76"
+      ]
+    }
+  }
+  "CFBundleIdentifier" => "app.duat.companion"
+  "CFBundleInfoDictionaryVersion" => "6.0"
+  "CFBundleName" => "Duat"
+  "CFBundlePackageType" => "APPL"
+  "CFBundleShortVersionString" => "0.2"
+  "CFBundleSupportedPlatforms" => [
+    0 => "iPhoneOS"
+  ]
+  "CFBundleVersion" => "5"
+  "DTCompiler" => "com.apple.compilers.llvm.clang.1_0"
+  "DTPlatformBuild" => "22F76"
+  "DTPlatformName" => "iphoneos"
+  "DTPlatformVersion" => "18.5"
+  "DTSDKBuild" => "22F76"
+  "DTSDKName" => "iphoneos18.5"
+  "DTXcode" => "1640"
+  "DTXcodeBuild" => "16F6"
+  "MinimumOSVersion" => "17.0"
+  "UIDeviceFamily" => [
+    0 => 1
+  ]
+  "UILaunchScreen" => {
+  }
+  "UIRequiredDeviceCapabilities" => [
+    0 => "arm64"
+  ]
+  "UISupportedInterfaceOrientations" => [
+    0 => "UIInterfaceOrientationPortrait"
+  ]
+  "UIUserInterfaceStyle" => "Dark"
+}
