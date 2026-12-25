@@ -14,7 +14,8 @@ struct NightSky: View {
                     let y = Self.scatter(i, 78.233) * size.height
                     let width = 5 + Self.scatter(i, 37.719) * 9
                     let speed = 0.35 + Self.scatter(i, 4.581) * 0.6
-                    let wave = (sin(time * speed + Double(i) * 1.7) + 1) / 2
+                    let phase: Double = time * speed + Double(i) * 1.7
+                    let wave: Double = (sin(phase) + 1) / 2
                     let box = CGRect(x: x, y: y, width: width, height: width)
                     canvas.fill(CeilingStar().path(in: box), with: .color(Theme.gold.opacity(0.08 + 0.26 * wave)))
                 }
@@ -76,7 +77,7 @@ struct OilLamp: View {
                     .opacity(lit ? 1 : 0)
                 TimelineView(.animation(minimumInterval: 1.0 / 20.0, paused: still || !lit)) { context in
                     let t = still ? 0 : context.date.timeIntervalSinceReferenceDate
-                    let sway = sin(t * 5.1) * 0.6 + sin(t * 8.3) * 0.4
+                    let sway: Double = sin(t * 5.1) * 0.6 + sin(t * 8.3) * 0.4
                     ZStack(alignment: .bottom) {
                         Flame().fill(Theme.gold)
                         Flame().fill(Theme.text).frame(width: w * 0.11, height: h * 0.26)
@@ -175,46 +176,71 @@ struct Grain: View, Animatable {
 
     var body: some View {
         Canvas { canvas, size in
-            let soil = size.height * 0.80
-            let stems: [(x: CGFloat, scale: CGFloat)] = [(0.34, 0.80), (0.50, 1.0), (0.66, 0.72)]
-            for (index, stem) in stems.enumerated() {
-                let height = soil * 0.92 * stem.scale * CGFloat(growth)
-                let base = CGPoint(x: size.width * stem.x, y: soil + 2)
-                let lean = (CGFloat(index) - 1) * 7 + CGFloat(sway) * 2.5
-                let tip = CGPoint(x: base.x + lean * CGFloat(growth), y: soil - height)
-                let bend = CGPoint(x: base.x, y: soil - height * 0.55)
-                var line = Path()
-                line.move(to: base)
-                line.addQuadCurve(to: tip, control: bend)
-                canvas.stroke(line, with: .color(Theme.faience), style: StrokeStyle(lineWidth: 3, lineCap: .round))
-
-                for (n, at) in [0.18, 0.42, 0.66].enumerated() where growth > at {
-                    let open = CGFloat(min(1, (growth - at) / 0.2))
-                    let f = CGFloat(at) * 0.95 / CGFloat(max(growth, at))
-                    let u = 1 - f
-                    let root = CGPoint(x: u * u * base.x + 2 * u * f * bend.x + f * f * tip.x,
-                                       y: u * u * base.y + 2 * u * f * bend.y + f * f * tip.y)
-                    let side: CGFloat = (n + index).isMultiple(of: 2) ? 1 : -1
-                    let end = CGPoint(x: root.x + side * 17 * open, y: root.y - 12 * open)
-                    var leaf = Path()
-                    leaf.move(to: root)
-                    leaf.addQuadCurve(to: end, control: CGPoint(x: root.x + side * 4 * open, y: root.y - 13 * open))
-                    leaf.addQuadCurve(to: root, control: CGPoint(x: root.x + side * 13 * open, y: root.y - 1))
-                    canvas.fill(leaf, with: .color(Theme.faience))
-                }
-                if growth > 0.8 {
-                    let ripe = CGFloat(min(1, (growth - 0.8) / 0.2))
-                    for k in 0..<4 {
-                        for side in [CGFloat(-1), 1] {
-                            let kernel = CGRect(x: tip.x + side * 3.2 * ripe - 2.6 * ripe, y: tip.y - 5 + CGFloat(k) * 5 * ripe, width: 5.2 * ripe, height: 7.5 * ripe)
-                            canvas.fill(Path(ellipseIn: kernel), with: .color(Theme.gold))
-                        }
-                    }
-                }
-            }
-            let tray = CGRect(x: size.width * 0.12, y: soil, width: size.width * 0.76, height: size.height * 0.17)
+            drawStem(0, x: 0.34, scale: 0.80, in: &canvas, size: size)
+            drawStem(1, x: 0.50, scale: 1.00, in: &canvas, size: size)
+            drawStem(2, x: 0.66, scale: 0.72, in: &canvas, size: size)
+            let tray = CGRect(x: size.width * 0.12, y: size.height * 0.80, width: size.width * 0.76, height: size.height * 0.17)
             canvas.fill(Bowl().path(in: tray), with: .color(Theme.carnelian))
         }
+    }
+
+    private func drawStem(_ index: Int, x: CGFloat, scale: CGFloat, in canvas: inout GraphicsContext, size: CGSize) {
+        let grown = CGFloat(growth)
+        let soil: CGFloat = size.height * 0.80
+        let height: CGFloat = soil * 0.92 * scale * grown
+        let lean: CGFloat = CGFloat(index - 1) * 7 + CGFloat(sway) * 2.5
+        let base = CGPoint(x: size.width * x, y: soil + 2)
+        let tip = CGPoint(x: base.x + lean * grown, y: soil - height)
+        let bend = CGPoint(x: base.x, y: soil - height * 0.55)
+
+        var line = Path()
+        line.move(to: base)
+        line.addQuadCurve(to: tip, control: bend)
+        canvas.stroke(line, with: .color(Theme.faience), style: StrokeStyle(lineWidth: 3, lineCap: .round))
+
+        let leafStarts: [Double] = [0.18, 0.42, 0.66]
+        for n in 0..<leafStarts.count {
+            let at = leafStarts[n]
+            guard growth > at else { continue }
+            let open = CGFloat(min(1.0, (growth - at) / 0.2))
+            let root = Self.point(CGFloat(at * 0.95 / growth), base, bend, tip)
+            let side: CGFloat = (n + index) % 2 == 0 ? 1 : -1
+            canvas.fill(Self.leaf(from: root, side: side, open: open), with: .color(Theme.faience))
+        }
+
+        guard growth > 0.8 else { return }
+        let ripe = CGFloat(min(1.0, (growth - 0.8) / 0.2))
+        for k in 0..<4 {
+            let y: CGFloat = tip.y - 5 + CGFloat(k) * 5 * ripe
+            drawKernel(x: tip.x - 5.8 * ripe, y: y, ripe: ripe, in: &canvas)
+            drawKernel(x: tip.x + 0.6 * ripe, y: y, ripe: ripe, in: &canvas)
+        }
+    }
+
+    private func drawKernel(x: CGFloat, y: CGFloat, ripe: CGFloat, in canvas: inout GraphicsContext) {
+        let box = CGRect(x: x, y: y, width: 5.2 * ripe, height: 7.5 * ripe)
+        canvas.fill(Path(ellipseIn: box), with: .color(Theme.gold))
+    }
+
+    /// A point along the curved stem, 0 at the soil and 1 at the tip.
+    private static func point(_ f: CGFloat, _ a: CGPoint, _ b: CGPoint, _ c: CGPoint) -> CGPoint {
+        let u: CGFloat = 1 - f
+        let wa: CGFloat = u * u
+        let wb: CGFloat = 2 * u * f
+        let wc: CGFloat = f * f
+        return CGPoint(x: wa * a.x + wb * b.x + wc * c.x, y: wa * a.y + wb * b.y + wc * c.y)
+    }
+
+    private static func leaf(from root: CGPoint, side: CGFloat, open: CGFloat) -> Path {
+        let reach: CGFloat = side * open
+        let end = CGPoint(x: root.x + 17 * reach, y: root.y - 12 * open)
+        let upper = CGPoint(x: root.x + 4 * reach, y: root.y - 13 * open)
+        let lower = CGPoint(x: root.x + 13 * reach, y: root.y - 1)
+        var path = Path()
+        path.move(to: root)
+        path.addQuadCurve(to: end, control: upper)
+        path.addQuadCurve(to: root, control: lower)
+        return path
     }
 }
 
