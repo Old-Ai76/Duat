@@ -42,6 +42,17 @@ final class CoreTests: XCTestCase {
         }
     }
 
+    func testGrainGrowsOnlyDuringTheMysteries() {
+        XCTAssertNil(KemeticDate(year: 426, month: 4, day: 11).grainGrowth)
+        XCTAssertNil(KemeticDate(year: 426, month: 5, day: 1).grainGrowth)
+        XCTAssertNil(KemeticDate(year: 426, month: 3, day: 16).grainGrowth)
+        XCTAssertEqual(KemeticDate(year: 426, month: 4, day: 30).grainGrowth, 1)
+        let growth = (12...30).compactMap { KemeticDate(year: 426, month: 4, day: $0).grainGrowth }
+        XCTAssertEqual(growth.count, 19)
+        XCTAssertEqual(growth, growth.sorted())
+        XCTAssertGreaterThan(growth[0], 0)
+    }
+
     func testTimeZones() {
         let instant = ISO8601DateFormatter().date(from: "2026-12-24T23:30:00Z")!
         XCTAssertEqual(CivilDay(instant, timeZone: TimeZone(identifier: "Europe/Paris")!), CivilDay(year: 2026, month: 12, day: 25))

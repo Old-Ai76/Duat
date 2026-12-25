@@ -11,7 +11,7 @@ struct TodayView: View {
     var body: some View {
         let date = KemeticDate(clock.today, offset: offset)
         NavigationStack {
-            Page {
+            Page(stars: true) {
                 header(date)
                 NavigationLink { DayView(civil: clock.today) } label: { daySummary(date) }
                     .buttonStyle(.plain)
@@ -31,7 +31,7 @@ struct TodayView: View {
 
     private func header(_ date: KemeticDate) -> some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(date.hieroglyphs).font(.title2).foregroundStyle(Theme.gold).accessibilityHidden(true)
+            DayNumeral(day: date.day).padding(.bottom, 6)
             Text(date.title)
                 .font(.system(size: 46, weight: .semibold, design: .serif))
                 .minimumScaleFactor(0.5)
@@ -56,6 +56,7 @@ struct TodayView: View {
             }
             Text(festival?.what ?? info.what).fixedSize(horizontal: false, vertical: true)
             Row("What to do", festival?.how ?? info.how)
+            if let growth = date.grainGrowth { GrainPanel(day: date.day, growth: growth) }
         }
         .multilineTextAlignment(.leading)
     }
@@ -66,7 +67,11 @@ struct TodayView: View {
         if let pick = suggestion(for: clock.today, altar: altar) {
             let done = store.hasOffering(on: clock.today, to: pick.deity.id)
             Panel {
-                Text("At your altar: \(pick.deity.name)").font(.title3.weight(.semibold))
+                HStack {
+                    Text("At your altar: \(pick.deity.name)").font(.title3.weight(.semibold))
+                    Spacer()
+                    OilLamp(lit: done).frame(width: 64, height: 60)
+                }
                 Row("Offer", pick.offering.offer)
                 if !pick.offering.why.isEmpty { Row("Why", pick.offering.why) }
                 if !pick.offering.how.isEmpty { Row("How", pick.offering.how) }
@@ -84,6 +89,7 @@ struct TodayView: View {
                     Button("Add note") { writing = true }.buttonStyle(.bordered)
                 }
             }
+            .sensoryFeedback(trigger: done) { _, now in now ? .success : nil }
         } else {
             Panel {
                 Text("No one is in your daily rotation").font(.title3.weight(.semibold))

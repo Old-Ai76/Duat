@@ -50,6 +50,9 @@ struct RootView: View {
             AltarView().tabItem { Label("Altar", systemImage: "flame") }.tag("altar")
             HekaView().tabItem { Label("Heka", systemImage: "sparkles") }.tag("heka")
             JournalView().tabItem { Label("Journal", systemImage: "book.closed") }.tag("journal")
+            #if DEBUG
+            if tab == "motion" { MotionGallery().tag("motion") }
+            #endif
         }
         .alert("Something went wrong", isPresented: Binding(get: { store.problem != nil }, set: { if !$0 { store.problem = nil } })) {
             Button("OK") { store.problem = nil }

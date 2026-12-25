@@ -39,6 +39,7 @@ struct CeilingStar: Shape {
 }
 
 struct Page<Inner: View>: View {
+    var stars = false
     @ViewBuilder var content: Inner
     var body: some View {
         ScrollView {
@@ -46,7 +47,13 @@ struct Page<Inner: View>: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(20)
         }
-        .background(Theme.night.ignoresSafeArea())
+        .background {
+            ZStack {
+                Theme.night
+                if stars { NightSky() }
+            }
+            .ignoresSafeArea()
+        }
         .foregroundStyle(Theme.text)
     }
 }

@@ -107,3 +107,11 @@ struct KemeticDate: Hashable {
     var previousMonth: (year: Int, month: Int) { month == 1 ? (year - 1, 13) : (year, month - 1) }
     var nextMonth: (year: Int, month: Int) { month == 13 ? (year + 1, 1) : (year, month + 1) }
 }
+
+extension KemeticDate {
+    /// How far the grain has grown during the Mysteries of Wesir, 0...1. Nil outside them.
+    var grainGrowth: Double? {
+        guard month == 4, (12...30).contains(day) else { return nil }
+        return Double(day - 11) / 19
+    }
+}

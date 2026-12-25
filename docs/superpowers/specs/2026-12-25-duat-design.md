@@ -72,6 +72,13 @@ with the user's current app before relying on them.
   everything else still works
 - Journal can be exported, so reinstalling never has to lose notes
 
+## Motion (0.2)
+
+- Faint twinkling stars behind Today, a lamp that lights when an offering is
+  marked done, and grain that grows from 12 to 30 Kairika
+- Small and calm, never covering text, and still when Reduce Motion is on
+- Development happens in LiveContainer; widget and direct install come later
+
 ## Approaches considered
 
 1. **Native iPhone app (chosen)**: offline, reminders, a widget later. Each
