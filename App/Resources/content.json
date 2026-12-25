@@ -1,0 +1,230 @@
+{
+  "months": [
+    {"name": "Tehuti", "also": "Thoth", "season": "Akhet"},
+    {"name": "Paopi", "also": "Phaophi", "season": "Akhet"},
+    {"name": "Hethara", "also": "Hathor", "season": "Akhet"},
+    {"name": "Kairika", "also": "Khoiak", "season": "Akhet"},
+    {"name": "Tybi", "also": "Tobi", "season": "Peret"},
+    {"name": "Mekhir", "also": "Meshir", "season": "Peret"},
+    {"name": "Paremhat", "also": "Phamenoth", "season": "Peret"},
+    {"name": "Paremoude", "also": "Pharmuthi", "season": "Peret"},
+    {"name": "Pashons", "also": "Pachons", "season": "Shemu"},
+    {"name": "Paoni", "also": "Payni", "season": "Shemu"},
+    {"name": "Epip", "also": "Epiphi", "season": "Shemu"},
+    {"name": "Mesore", "also": "Mesori", "season": "Shemu"},
+    {"name": "Days Upon the Year", "also": "the extra days", "season": "Between years"}
+  ],
+  "dayTypes": {
+    "ordinary": {
+      "title": "An ordinary day",
+      "what": "Nothing special is marked today. Regular, unremarkable days are where most of a practice is built.",
+      "how": "Keep it short: a little water, a few words, a quiet minute.",
+      "origin": "app"
+    },
+    "rest": {
+      "title": "Day of Rest",
+      "what": "Your calendar marks two rest days in each ten-day week, on days 4 and 10. Other Kemetic groups may not observe them.",
+      "how": "Do less. Tidy your altar if you like, sit with it for a moment, and leave longer rites for another day.",
+      "origin": "modern"
+    },
+    "ancestral": {
+      "title": "Ancestral day",
+      "what": "Day 5 of the week is set aside for your ancestors. Remembering the dead, speaking their names and giving them water, bread and beer were central to ancient Egyptian life.",
+      "how": "Set out a cup of water for your dead, apart from the Netjeru. Say the names you know. If family is complicated, honour someone you admire, or simply those who came before you.",
+      "origin": "modern"
+    },
+    "holy": {
+      "title": "Divine Holy day",
+      "what": "Day 9 of the week is given to the Netjeru. It is a good day to spend longer at your altar than usual.",
+      "how": "Clean the altar, refresh every cup, and greet each of your Netjeru by name instead of just one.",
+      "origin": "modern"
+    },
+    "extra": {
+      "title": "Day Upon the Year",
+      "what": "These days sit outside the twelve months. The first five are the birthdays of Wesir, Heru-wer, Set, Aset and Nebet-Het. Ancient Egyptians treated this gap between years as powerful but risky, and used protective words and amulets.",
+      "how": "Honour the one whose birthday it is, finish what you can, and keep things calm.",
+      "origin": "ancient"
+    }
+  },
+  "festivals": [
+    {
+      "id": "newyear", "name": "Wep Ronpet, Opening of the Year", "month": 1, "startDay": 1, "endDay": 1,
+      "netjeru": "Ra, and all the Netjeru",
+      "what": "New Year's Day. Time begins again, and temples brought their divine images up to meet the sunlight.",
+      "how": "Clean your altar completely, put out fresh water, and greet the sunrise or open a window to the light. Write down one thing you are leaving behind and one you are beginning.",
+      "say": "The year opens, and I open with it. May what is old be washed away. May what is new be good.",
+      "origin": "ancient", "source": "Listed in many ancient festival calendars. The words are written for this app."
+    },
+    {
+      "id": "wag", "name": "Wag festival", "month": 1, "startDay": 17, "endDay": 18,
+      "netjeru": "Wesir (Osiris) and the blessed dead",
+      "what": "One of the oldest known festivals, for Wesir and the dead. Its eve is day 17 and the feast is day 18. Some ancient places also kept it by the moon.",
+      "how": "Give water and bread to your ancestors and say their names. Folding a small paper boat for them echoes the model boats connected with this feast.",
+      "say": "You are remembered. Your names are spoken. Come and take bread, come and take water.",
+      "origin": "ancient", "source": "Dates found in ancient festival calendars. The words are written for this app."
+    },
+    {
+      "id": "djehuty", "name": "Festival of Djehuty", "month": 1, "startDay": 19, "endDay": 19,
+      "netjeru": "Djehuty (Thoth)",
+      "what": "A feast for Djehuty, lord of writing, measure and wisdom, and a great master of heka.",
+      "how": "Write something by hand: a prayer, a letter, a promise. It is a good day to begin studying something.",
+      "say": "Djehuty, steady my hand and straighten my words. Let me write what is true.",
+      "origin": "ancient", "source": "Listed in ancient calendars, including Medinet Habu. The words are written for this app."
+    },
+    {
+      "id": "tekh", "name": "Tekh, Feast of Drunkenness", "month": 1, "startDay": 20, "endDay": 20,
+      "netjeru": "Het-Heru (Hathor)",
+      "what": "A feast of music and joy, linked with the story in which red beer turned a raging goddess gentle again.",
+      "how": "Play music and dance for Het-Heru. Alcohol is not needed: red juice or hibiscus tea carries the image well.",
+      "say": "Het-Heru, golden one, let anger cool and gladness come in.",
+      "origin": "ancient", "source": "Associated with Dendera and Thebes. The words are written for this app."
+    },
+    {
+      "id": "opet", "name": "Opet festival", "month": 2, "startDay": 15, "endDay": 25,
+      "netjeru": "Amun, Mut and Khonsu",
+      "what": "The great festival of Thebes, when Amun travelled from Karnak to Luxor and royal power was renewed. It lasted 11 days under Thutmose III and longer later on.",
+      "how": "Take a walk as a small procession, with a purpose in mind. Think about what in you needs renewing.",
+      "say": "Hidden one, renew what has grown tired in me.",
+      "origin": "ancient", "source": "Eleven days from II Akhet 15, as under Thutmose III. The words are written for this app."
+    },
+    {
+      "id": "mysteries", "name": "The Mysteries of Wesir", "month": 4, "startDay": 12, "endDay": 30,
+      "netjeru": "Wesir, Aset, Nebet-Het and Anpu",
+      "what": "The great season of Wesir's death and renewal. Aset and Nebet-Het search for him and mourn, Anpu prepares his body, and life returns. At Dendera, grain was planted in moulds shaped like Wesir and watered until it sprouted.",
+      "how": "Plant a few seeds, such as lentils, wheat or cress, and water them each day as your offering. It is a fitting time for grief, for patience, and for honouring Aset and Anpu.",
+      "say": "What was scattered is gathered. What was buried is growing. Wesir, may you wake in peace.",
+      "origin": "ancient", "source": "Days 12 to 30 follow the Dendera texts. Other temples used shorter dates. The words are written for this app."
+    },
+    {
+      "id": "sokar", "name": "Festival of Sokar", "month": 4, "startDay": 26, "endDay": 26,
+      "netjeru": "Sokar, with Wesir",
+      "what": "Sokar, the falcon of the Memphis necropolis, was carried out in his sacred boat. By later times his feast was woven into the Mysteries of Wesir.",
+      "how": "Spend a few minutes in darkness, then light a lamp. Onions were connected with this feast and make a simple offering.",
+      "say": "Sokar in the hidden place, let there be light even there.",
+      "origin": "ancient", "source": "Listed at Medinet Habu. The words are written for this app."
+    },
+    {
+      "id": "djed", "name": "Raising the Djed", "month": 4, "startDay": 30, "endDay": 30,
+      "netjeru": "Wesir",
+      "what": "The Mysteries end by raising the djed pillar, the sign of stability and the backbone of Wesir. He stands again.",
+      "how": "Stand up straight, feel your feet on the ground, and lift something upright: a candle, a djed, a stone. If you planted seeds, bring them to the altar.",
+      "say": "The djed is raised. Wesir stands. I stand.",
+      "origin": "ancient", "source": "Recorded in several ancient sources. The words are written for this app."
+    },
+    {
+      "id": "nehebkau", "name": "Nehebkau", "month": 5, "startDay": 1, "endDay": 1,
+      "netjeru": "Nehebkau, and Wesir renewed",
+      "what": "A second kind of new year, straight after the Mysteries. Nehebkau is a protective serpent who joins and nourishes the kas, or vital forces.",
+      "how": "Share a meal, or eat something you truly enjoy with full attention. Thank your ka for carrying you.",
+      "say": "Nehebkau, join what was apart. May my ka be fed and strong.",
+      "origin": "ancient", "source": "Listed on I Peret 1 in ancient calendars. The words are written for this app."
+    },
+    {
+      "id": "bubastis", "name": "Festival of Bast", "month": 10, "startDay": 1, "endDay": 1,
+      "netjeru": "Bast",
+      "what": "The Greek writer Herodotus described huge, joyful crowds sailing to Bast's city with music and singing. The Canopus decree of 238 BCE places her festivals in this month.",
+      "how": "Play music, dance, and give Bast something fragrant. If you have a cat, give it extra attention.",
+      "say": "Bast, lady of the ointment jar, hear the music. Come glad, come gentle, come home.",
+      "origin": "ancient", "source": "The month comes from the Canopus decree. Sources differ on the exact day, so day 1 is a choice. The words are written for this app."
+    },
+    {
+      "id": "birth-wesir", "name": "Birth of Wesir", "month": 13, "startDay": 1, "endDay": 1,
+      "netjeru": "Wesir (Osiris)",
+      "what": "The first of the five birthdays. Wesir is lord of the Duat, of renewal, and of the justified dead.",
+      "how": "Offer water and bread. Remember someone who has died.",
+      "say": "Wesir, first born, may what is planted rise.",
+      "origin": "ancient", "source": "Traditional order of the five births. The words are written for this app."
+    },
+    {
+      "id": "birth-heru", "name": "Birth of Heru-wer", "month": 13, "startDay": 2, "endDay": 2,
+      "netjeru": "Heru-wer (Horus the Elder)",
+      "what": "The birthday of the great falcon, whose eyes are the sun and the moon.",
+      "how": "Look at the sky for a while. Offer water or incense.",
+      "say": "Heru-wer, far-seeing one, clear my sight.",
+      "origin": "ancient", "source": "Traditional order of the five births. The words are written for this app."
+    },
+    {
+      "id": "birth-set", "name": "Birth of Set", "month": 13, "startDay": 3, "endDay": 3,
+      "netjeru": "Set",
+      "what": "Set is storm, strength and disruption. He is feared in the story of Wesir, yet he also defends the boat of Ra. Traditions differ widely on how to approach him.",
+      "how": "A quiet day is enough. If you do not honour Set, simply ask for protection and avoid quarrels.",
+      "say": "Strength in the storm, stand at the prow and keep the serpent back.",
+      "origin": "ancient", "source": "Traditional order of the five births. The words are written for this app."
+    },
+    {
+      "id": "birth-aset", "name": "Birth of Aset", "month": 13, "startDay": 4, "endDay": 4,
+      "netjeru": "Aset (Isis)",
+      "what": "The birthday of Aset, great of heka, one of the Netjeru on your altar.",
+      "how": "Make this her day: fresh flowers, milk or water, and her name said aloud. It is a fine day to practise heka.",
+      "say": "Aset, great of heka, the day of your birth is a good day. May your words be strong in me.",
+      "origin": "ancient", "source": "Traditional order of the five births. The words are written for this app."
+    },
+    {
+      "id": "birth-nebethet", "name": "Birth of Nebet-Het", "month": 13, "startDay": 5, "endDay": 5,
+      "netjeru": "Nebet-Het (Nephthys)",
+      "what": "The birthday of the sister who mourns, guards and stays close to those in the dark.",
+      "how": "Offer water at dusk. Check in on someone who may be having a hard time.",
+      "say": "Nebet-Het, friend at the edge of night, keep watch with us.",
+      "origin": "ancient", "source": "Traditional order of the five births. The words are written for this app."
+    }
+  ],
+  "deities": [
+    {
+      "id": "bast", "name": "Bast", "also": "Bastet", "epithet": "Lady of the ointment jar",
+      "about": "Bast protects the home and brings joy, music and warmth. Her oldest images show a lioness. The cat came later, and she never entirely lost the lioness's strength. Her great city was Per-Bast, which the Greeks called Bubastis.",
+      "care": "Take water and food away after a short while, and the same day at the latest. You can drink or eat plain food and water that stayed clean. Many essential oils, and all lilies, are dangerous to cats, so keep both away from any cat in your home.",
+      "offerings": [
+        {"offer": "Cool water and a little perfume", "why": "Her name was written with an ointment jar, and scent suits her.", "how": "Wash your hands. Set down the water, open the perfume beside it, greet her, and sit for a moment.", "say": "Bast, bright-eyed one, be welcome in my home.", "origin": "modern"},
+        {"offer": "One song", "why": "Music filled her festival, and she is often shown holding a sistrum, a sacred rattle.", "how": "Play or sing one song for her and give it your whole attention. Clap or shake a rattle if you like.", "say": "Bast, this gladness is for you. Let it fill the house.", "origin": "modern"},
+        {"offer": "A small piece of fish or meat, or a sweet treat", "why": "Food is one of the oldest kinds of offering. This choice suits her feline side.", "how": "Put it on a clean dish, invite her to enjoy it, wait a few minutes, then eat it yourself as her gift back.", "say": "Bast, take what pleases you, and bless what remains.", "origin": "modern"},
+        {"offer": "A tidy, comfortable home", "why": "She guards the household, so caring for it can honour her.", "how": "Clean one small corner in her name, then tell her it is done.", "say": "Bast, guardian of this house, may only good things cross its threshold.", "origin": "app"}
+      ],
+      "prayers": [
+        {"title": "For protection at home", "text": "Bast, lioness at the door,\ncat upon the warm sill,\nkeep watch over all who sleep here.\nLet harm turn back.\nLet joy find its way in.", "origin": "app"},
+        {"title": "For lightness", "text": "Bast, lady of music,\nI have been carrying too much.\nHelp me set some of it down\nand remember how to play.", "origin": "app"}
+      ]
+    },
+    {
+      "id": "aset", "name": "Aset", "also": "Isis", "epithet": "Great of heka",
+      "about": "Aset gathered Wesir back together, protected her son Heru, and learned the secret name of Ra. She is a mother, a mourner and a brilliant worker of heka, so she is a natural guide as you learn it.",
+      "care": "Pour milk away the same day, and don't drink it once it has sat out. Water can go to plants. Thank flowers and replace them when they fade.",
+      "offerings": [
+        {"offer": "A small cup of milk, or water", "why": "Milk offerings are known from her temple at Philae, and Aset nursing Heru is one of her best-loved images.", "how": "Pour it slowly, say her name, and sit with her for a few breaths.", "say": "Aset, mother and maker, take this and be refreshed.", "origin": "ancient"},
+        {"offer": "A flower", "why": "Flowers were common temple offerings, prized for their scent and freshness.", "how": "Place one fresh flower before her. A drawing of one is fine too.", "say": "Aset, may your heart be glad at this beauty.", "origin": "modern"},
+        {"offer": "Bread", "why": "Bread is at the heart of the ancient offering formula, and it suits Aset, who feeds and sustains.", "how": "Offer a piece, wait a few minutes, then eat it slowly and thank her.", "say": "Aset, you who sustain, share this bread with me.", "origin": "modern"},
+        {"offer": "True words", "why": "She is great of heka, and heka lives in speech.", "how": "Tell her one true thing aloud, something you have not said to anyone. Then sit quietly.", "say": "Aset, clever of tongue, let my words be true and let them have power.", "origin": "app"}
+      ],
+      "prayers": [
+        {"title": "For putting things back together", "text": "Aset, you searched every shore\nand gathered what was lost.\nHelp me find my scattered pieces.\nGive me patience for the looking\nand strength for the mending.", "origin": "app"},
+        {"title": "Before working heka", "text": "Aset, great of heka,\nmake my mouth clear,\nmake my heart steady,\nmake my purpose good.", "origin": "app"}
+      ]
+    },
+    {
+      "id": "anpu", "name": "Anpu", "also": "Anubis", "epithet": "He who is upon his mountain",
+      "about": "Anpu guards cemeteries, prepares the dead and guides them. In the hall of judgement he tends the scale on which the heart is weighed. Many people find him calm, careful and kind.",
+      "care": "Take food away the same day. Never leave incense or a candle burning alone, and open a window. Smoke can bother pets and anyone with asthma, so water always works instead.",
+      "offerings": [
+        {"offer": "Cool water", "why": "Water was given to the Netjeru and the dead alike. It is simple, clean and always right.", "how": "Fill a clean cup, set it before him, and be quiet together for a minute.", "say": "Anpu, upon your mountain, here is cool water.", "origin": "ancient"},
+        {"offer": "Bread, with water or beer", "why": "Bread and beer are the first things named in the ancient offering formula. Alcohol-free is just as good.", "how": "Set them out, say the words, wait a few minutes, then eat the bread.", "say": "An offering of bread for Anpu, who guards the way.", "origin": "ancient"},
+        {"offer": "Incense, or a pleasant scent", "why": "Incense purified temples and tombs. Its Egyptian name, senetjer, is linked with making divine.", "how": "Light one stick somewhere safe, stay with it, and put it out before you leave.", "say": "Anpu, let the air be clean and the way be open.", "origin": "ancient"},
+        {"offer": "Care for the dead", "why": "He watches over them, so caring for them honours him.", "how": "Say the name of someone who has died, look at a photo, or tidy a grave when you can.", "say": "Anpu, guide them gently. Tell them they are remembered.", "origin": "modern"}
+      ],
+      "prayers": [
+        {"title": "The offering formula", "text": "An offering which the king gives,\nand Anpu, who is upon his mountain,\nwho is in his wrappings, lord of the sacred land:\na thousand of bread and beer,\nof every good and pure thing,\nfor the ka of [name], true of voice.", "origin": "ancient"},
+        {"title": "For guidance", "text": "Anpu, opener of the ways,\nI cannot see the whole road.\nWalk just ahead of me\nand show me the next step.", "origin": "app"}
+      ]
+    }
+  ],
+  "lessons": [
+    {"id": "what", "title": "What heka is", "body": "Heka is often translated as magic, but it was not separate from religion. It is the power that helped bring the world into being, and it is also a Netjer named Heka. Ancient Egyptians used it in temples, in healing and at home.\n\nThree things kept coming together: words, actions and materials. Your intention joins them.", "tryThis": "Say your own name aloud, slowly, as if it mattered. Notice how that feels different from just thinking it.", "origin": "ancient"},
+    {"id": "words", "title": "Speaking with purpose", "body": "Speech had real force. Many old texts tell the reader to say the words aloud, sometimes four times. They also tend to state the result as if it is already true: 'I am protected', not 'I hope I will be'.\n\nMa'at, meaning truth and right order, matters here. Say what is honest and ask for what is fair.", "tryThis": "Turn one worry into a short, present-tense sentence. Say it four times, calmly.", "origin": "ancient"},
+    {"id": "action", "title": "Hands, objects and names", "body": "Old rites paired words with something physical: tying a knot, pouring water, drawing an image, wearing an amulet. The action shows what the words mean.\n\nNames had power as well. Speakers often identified themselves with a Netjer from a myth, so an old story could help with a present problem.", "tryThis": "Choose one action that matches a wish. Untie a knot to let go, or close a box to keep something safe.", "origin": "ancient"},
+    {"id": "purity", "title": "Before and after", "body": "Purity came first. Temple priests washed and rinsed their mouths before serving. At home, washing your hands and face and rinsing your mouth is a simple version.\n\nFinish on purpose, too. Give thanks, tidy up, and go back to ordinary life. If you feel unwell, exhausted or frightened, stop and rest. Heka works alongside medicine and practical help, not in place of them.", "tryThis": "Before your next offering, wash your hands slowly and treat that as the start of the rite.", "origin": "modern"}
+  ],
+  "rites": [
+    {"id": "water", "title": "Blessing water", "purpose": "To make fresh water for your altar or for washing your hands.", "need": ["A clean cup", "Fresh drinking water"], "steps": ["Wash your hands.", "Hold the cup and take three slow breaths.", "Say the words over the water four times.", "Use it on your altar or to wash your hands."], "say": "This water is pure. It is the water of the beginning. What it touches is made new.", "after": "Pour leftover water onto a plant or down the sink with thanks.", "origin": "modern", "source": "Inspired by ancient libation and purification. This version and its words were written for this app."},
+    {"id": "threshold", "title": "Protecting your doorway", "purpose": "To mark your home as a safe place.", "need": ["A little water, blessed if you like", "Your front door or bedroom door"], "steps": ["Tidy the doorway.", "Dip a finger in the water and touch each side of the frame.", "Stand in the doorway facing out and say the words.", "Close the door gently."], "say": "Bast stands here. Anpu stands here. What means harm turns back. What means well may enter.", "after": "Repeat whenever it feels right. Lock the door as well.", "origin": "modern", "source": "Inspired by ancient protection of homes and doorways. This version and its words were written for this app."},
+    {"id": "knots", "title": "Seven knots", "purpose": "To hold protection or courage for a hard day.", "need": ["A piece of cord or thread"], "steps": ["Choose one short purpose.", "Tie seven knots, saying the words with each one.", "Hold the finished cord and name your purpose once more.", "Keep it in a pocket or bag, not around your neck."], "say": "Aset ties this knot. It holds.", "after": "When the need has passed, untie the knots with thanks, or cut the cord and throw it away.", "origin": "modern", "source": "Knotted cords, often with seven knots, appear in ancient Egyptian protective magic. This version was written for this app."},
+    {"id": "dream", "title": "Asking for a dream", "purpose": "To go to sleep with a question.", "need": ["Paper and a pen"], "steps": ["Write one clear question.", "Wash your face and hands.", "Say the words, then put the paper beside your bed.", "When you wake, write down whatever you remember before doing anything else."], "say": "I lie down in peace. Anpu, guide me through the night. If there is something to see, let me see it clearly.", "after": "Treat dreams as something to think about, not as orders. Many nights bring nothing, and that is normal.", "origin": "modern", "source": "Seeking dreams from the gods is known from later ancient Egypt. This version was written for this app."}
+  ]
+}

@@ -1,0 +1,63 @@
+name: Build
+on:
+  push:
+    branches: [main, version-1]
+    paths-ignore: ["docs/**", "README.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: build, cancel-in-progress: true }
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Logic tests
+        run: |
+          set -o pipefail
+          mkdir -p preview
+          swift test 2>&1 | tee preview/tests.txt
+      - name: Create the Xcode project
+        run: |
+          which xcodegen || brew install xcodegen
+          sed -i '' "s/CURRENT_PROJECT_VERSION: \"1\"/CURRENT_PROJECT_VERSION: \"${{ github.run_number }}\"/" project.yml
+          xcodegen generate
+      - name: Build the unsigned app
+        run: |
+          set -o pipefail
+          xcodebuild -project Duat.xcodeproj -scheme Duat -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee build.txt
+          grep -E 'error:|warning:' build.txt > preview/build.txt || true
+          mkdir -p out/Payload
+          cp -R DerivedData/Build/Products/Release-iphoneos/Duat.app out/Payload/
+          (cd out && zip -qry Duat.ipa Payload)
+          { ls -la out/Payload/Duat.app; plutil -p out/Payload/Duat.app/Info.plist; } > preview/bundle.txt
+      - name: Simulator screenshots
+        run: |
+          xcodebuild -project Duat.xcodeproj -scheme Duat -configuration Debug -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build > sim.txt 2>&1 || { tail -40 sim.txt; exit 1; }
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name'] and 'Pro' in x['name']][-1])")
+          xcrun simctl boot "$ID"; xcrun simctl bootstatus "$ID" -b
+          xcrun simctl install "$ID" DerivedData/Build/Products/Debug-iphonesimulator/Duat.app
+          for tab in today calendar altar heka journal; do
+            xcrun simctl terminate "$ID" app.duat.companion || true
+            xcrun simctl launch "$ID" app.duat.companion -startTab $tab
+            sleep 8
+            xcrun simctl io "$ID" screenshot "preview/$tab.png"
+            sips -Z 1400 "preview/$tab.png" > /dev/null
+          done
+      - name: Save results to the ci-preview branch
+        if: always()
+        run: |
+          [ -f build.txt ] && grep -E 'error:' build.txt >> preview/build.txt || true
+          [ -f sim.txt ] && tail -30 sim.txt > preview/sim.txt || true
+          echo "run ${{ github.run_number }} ${{ github.sha }} ${{ job.status }}" > preview/status.txt
+          cd preview && git init -q -b ci-preview
+          git config user.name github-actions && git config user.email actions@github.com
+          git add . && git commit -qm "Results for run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-preview
+      - name: Publish the .ipa
+        run: gh release create "v0.1.${{ github.run_number }}" out/Duat.ipa --target "$GITHUB_SHA" --title "Duat 0.1 (build ${{ github.run_number }})" --notes "Unsigned .ipa for LiveContainer or SideStore."
+        env: { GH_TOKEN: "${{ github.token }}" }
